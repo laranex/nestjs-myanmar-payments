@@ -18,7 +18,7 @@ describe('envSource', () => {
 describe('MyanmarPaymentsService outside the module', () => {
   it('uses the default form route without a global prefix', () => {
     const payments = new MyanmarPaymentsService({ env: ENV });
-    const form = payments.cyberSource().initiate({
+    const form = payments.cyberSource().hostedCheckout({
       orderId: 'ORD-1',
       amount: 1,
       callbackUrl: 'https://shop.test/cb',

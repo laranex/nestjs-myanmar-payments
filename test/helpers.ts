@@ -34,7 +34,7 @@ export const ENV = {
   WAVE_PAY_BASE_REDIRECT_URL: 'https://payments.wavemoney.io',
   WAVE_PAY_MINI_APP_CLIENT_ID: 'mini-client',
   WAVE_PAY_MINI_APP_CLIENT_SECRET: 'mini-secret',
-  WAVE_PAY_MINI_APP_MINI_APP_ID: 'MINI456',
+  WAVE_PAY_MINI_APP_APP_ID: 'MINI456',
   WAVE_PAY_MINI_APP_SECRET_KEY: 'mini-hash-secret',
   WAVE_PAY_MINI_APP_BASE_URL: 'https://wave-mini.test',
   AYA_PAY_APP_KEY: 'aya-key',
@@ -130,7 +130,7 @@ export function miniAppCallbackBody(
   };
   body.hashValue ??= hmacHex(
     ENV.WAVE_PAY_MINI_APP_SECRET_KEY,
-    `${String(body.amount)}${String(body.orderId)}${ENV.WAVE_PAY_MINI_APP_MINI_APP_ID}${String(body.merchantRefId)}${callbackUrl}`,
+    `${String(body.amount)}${String(body.orderId)}${ENV.WAVE_PAY_MINI_APP_APP_ID}${String(body.merchantRefId)}${callbackUrl}`,
   );
   return JSON.stringify(body);
 }

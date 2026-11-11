@@ -556,7 +556,9 @@ describe('gateway injection', () => {
     expect(kbz.handleCallback).toBe(kbz.handleCallback);
     const payment = kbz.app.bind(kbz);
     expect(typeof payment).toBe('function');
-    const form = (moduleRef.get(MyanmarPaymentsService).cyberSource() as CyberSource).initiate({
+    const form = (
+      moduleRef.get(MyanmarPaymentsService).cyberSource() as CyberSource
+    ).hostedCheckout({
       orderId: 'ORD-1',
       amount: Amount.parse('10.50'),
       callbackUrl: 'https://shop.test/cb',

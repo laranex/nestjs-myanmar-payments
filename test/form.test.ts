@@ -388,7 +388,7 @@ describe('form route options', () => {
     });
     try {
       const payments = app.get(MyanmarPaymentsService);
-      const payment = payments.cyberSource().initiate({
+      const payment = payments.cyberSource().hostedCheckout({
         orderId: 'ORD-2',
         amount: Amount.parse('10.50'),
         callbackUrl: 'https://shop.test/payments/callback/cyber-source',

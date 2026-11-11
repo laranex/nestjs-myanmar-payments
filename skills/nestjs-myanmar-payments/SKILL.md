@@ -40,7 +40,7 @@ Set the env keys of the gateways you use. Every setting of those gateways is req
 
 - KBZ Pay: `KBZ_PAY_APP_ID`, `KBZ_PAY_APP_KEY`, `KBZ_PAY_MERCHANT_CODE`, `KBZ_PAY_BASE_URL`, `KBZ_PAY_PWA_BASE_REDIRECT_URL`, `KBZ_PAY_TIME_TO_LIVE_IN_MINUTES` (1 to 120; a payment's `timeToLiveMinutes` overrides it)
 - Wave Pay: `WAVE_PAY_MERCHANT_ID`, `WAVE_PAY_SECRET_KEY`, `WAVE_PAY_MERCHANT_NAME`, `WAVE_PAY_BASE_URL` (payments are requested at its `/payment`), `WAVE_PAY_BASE_REDIRECT_URL` (the customer is sent to its `/authenticate`), `WAVE_PAY_TIME_TO_LIVE_IN_SECONDS` (greater than 0; a payment's `timeToLiveSeconds` overrides it)
-- Wave Pay Mini App: `WAVE_PAY_MINI_APP_CLIENT_ID`, `WAVE_PAY_MINI_APP_CLIENT_SECRET`, `WAVE_PAY_MINI_APP_MINI_APP_ID`, `WAVE_PAY_MINI_APP_SECRET_KEY`, `WAVE_PAY_MINI_APP_BASE_URL` (tokens are requested at its `/auth/v1/external-utility/token`)
+- Wave Pay Mini App: `WAVE_PAY_MINI_APP_CLIENT_ID`, `WAVE_PAY_MINI_APP_CLIENT_SECRET`, `WAVE_PAY_MINI_APP_APP_ID`, `WAVE_PAY_MINI_APP_SECRET_KEY`, `WAVE_PAY_MINI_APP_BASE_URL` (tokens are requested at its `/auth/v1/external-utility/token`)
 - AYA Pay: `AYA_PAY_APP_KEY`, `AYA_PAY_APP_SECRET`, `AYA_PAY_BASE_URL`
 - Yoma MMQR: `YOMA_MMQR_MERCHANT_ID`, `YOMA_MMQR_CLIENT_ID`, `YOMA_MMQR_CLIENT_SECRET`, `YOMA_MMQR_WEBHOOK_HASHKEY`, `YOMA_MMQR_API_VERSION` (e.g. `v1rc`), `YOMA_MMQR_WEBHOOK_SECRET` (every callback must carry it in the `x-webhook-secret` header), `YOMA_MMQR_BASE_URL`
 - CyberSource: `CYBER_SOURCE_PROFILE_ID`, `CYBER_SOURCE_ACCESS_KEY`, `CYBER_SOURCE_SECRET_KEY`, `CYBER_SOURCE_BASE_URL`
@@ -113,7 +113,7 @@ pay(@Param('id') id: string): MiniAppPayment {
 
 ### Form payments (AYA Pay, CyberSource)
 
-`ayaPay().initiate()` and `cyberSource().initiate()` return a `FormPayment` the customer's browser must POST. Redirect to `this.payments.autoSubmitUrl(payment)`: a link to the module's `GET myanmar-payments/form` route, encrypted with AES-256-GCM and valid for `formLink.ttlMinutes` minutes (required); a tampered or expired link answers 410. With `formRoute.enabled: false` it throws "The form route is disabled (formRoute.enabled is false)." and without a TTL a `ConfigurationError` (`initiate()` needs neither). Or send `payment.toHtml()` yourself.
+`ayaPay().initiate()` and `cyberSource().hostedCheckout()` return a `FormPayment` the customer's browser must POST. Redirect to `this.payments.autoSubmitUrl(payment)`: a link to the module's `GET myanmar-payments/form` route, encrypted with AES-256-GCM and valid for `formLink.ttlMinutes` minutes (required); a tampered or expired link answers 410. With `formRoute.enabled: false` it throws "The form route is disabled (formRoute.enabled is false)." and without a TTL a `ConfigurationError` (`initiate()` and `hostedCheckout()` need neither). Or send `payment.toHtml()` yourself.
 
 AYA Pay needs a channel: list them with `await this.payments.ayaPay().services()`, then:
 
@@ -131,7 +131,7 @@ return { url: this.payments.autoSubmitUrl(payment) };
 
 `autoSubmitUrl()` throws when `formRoute.enabled` is `false`, and a `ConfigurationError` without a secret or a lifetime, or with a secret shorter than 32 bytes (the error names the setting). The form page sends only its origin as the referrer; under a Content Security Policy its inline script takes helmet's nonce (`res.locals.cspNonce` on Express, `reply.cspNonce.script` on Fastify) or the one `formRoute.nonce: (req, res) => string` returns.
 
-CyberSource has no payment defaults: pass `currency` (e.g. `'MMK'`), `transactionType` (e.g. `CyberSourceTransactionType.Sale`) and `locale` (e.g. `'en-us'`) on every `cyberSource().initiate(data)`.
+CyberSource has no payment defaults: pass `currency` (e.g. `'MMK'`), `transactionType` (e.g. `CyberSourceTransactionType.Sale`) and `locale` (e.g. `'en-us'`) on every `cyberSource().hostedCheckout(data)`. `orderId` is at most 40 characters; an unset `returnUrl` or `cancelUrl` is left out of the form.
 
 ### Handle the callback
 
