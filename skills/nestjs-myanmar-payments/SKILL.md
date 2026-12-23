@@ -16,7 +16,7 @@ Use this skill when a NestJS application starts a payment, handles a gateway cal
 ## Install
 
 ```bash
-npm install @laranex/nestjs-myanmar-payments@next
+npm install @laranex/nestjs-myanmar-payments
 ```
 
 Requires Node.js 20+ and NestJS 10, 11 or 12, on `@nestjs/platform-express` or `@nestjs/platform-fastify`; ESM and CommonJS builds are included. Register the module, and create the app with `rawBody: true` so signatures are checked against the exact bytes:

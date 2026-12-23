@@ -24,10 +24,8 @@ Every Myanmar payment gateway signs, sends and acknowledges payments its own way
 > **Requires** Node.js 20+ and NestJS 10 to 12, on the Express (`@nestjs/platform-express`) or Fastify (`@nestjs/platform-fastify`) adapter.
 
 ```bash
-npm install @laranex/nestjs-myanmar-payments@next
+npm install @laranex/nestjs-myanmar-payments
 ```
-
-Until v4.0.0 is released the package ships `4.0.0-dev.*` pre-releases, so install the `next` tag.
 
 ## Documentation
 
